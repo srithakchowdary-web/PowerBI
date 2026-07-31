@@ -1,0 +1,143 @@
+table 'Dimension Data'
+	lineageTag: ed008069-e580-4c28-a52a-9ed115a745bd
+
+	measure Measure
+		lineageTag: 826ac310-e07f-428d-a29a-48468957a30d
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	column Product
+		dataType: string
+		lineageTag: ddd076d6-3921-4f28-b7eb-f0d5bb74fcee
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 3775eea0-dea2-463b-b450-65b748f66b6d
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cost_per_box
+		dataType: double
+		lineageTag: b1c13f10-22a2-42e1-8a3c-12f337d422fc
+		summarizeBy: sum
+		sourceColumn: Cost_per_box
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PID
+		dataType: string
+		lineageTag: 2a14fed8-9c92-4cf8-8e7d-1df992f92282
+		summarizeBy: none
+		sourceColumn: PID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column5
+		dataType: string
+		lineageTag: 71e55232-916f-42c4-9290-096f1e409959
+		summarizeBy: none
+		sourceColumn: Column5
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column6
+		dataType: string
+		lineageTag: 8066b089-7983-4cef-8806-aebbd76a176b
+		summarizeBy: none
+		sourceColumn: Column6
+
+		annotation SummarizationSetBy = Automatic
+
+	column Geo
+		dataType: string
+		lineageTag: 13218310-f3f9-4f76-baee-f11bfc8ee989
+		summarizeBy: none
+		sourceColumn: Geo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 1fca3edf-c45d-4a61-a9e0-23097e172dc2
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column GID
+		dataType: string
+		lineageTag: 1db86d6c-775e-48e4-a536-c21c110c701c
+		summarizeBy: none
+		sourceColumn: GID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column10
+		dataType: string
+		lineageTag: e1f4d343-3412-4b00-a180-410d92a2c313
+		summarizeBy: none
+		sourceColumn: Column10
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column11
+		dataType: string
+		lineageTag: 8e346ba6-ea54-4ac4-8f4f-748b7b62ba49
+		summarizeBy: none
+		sourceColumn: Column11
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales_person
+		dataType: string
+		lineageTag: 02077d2f-7680-49ed-be72-31d528a54631
+		summarizeBy: none
+		sourceColumn: Sales_person
+
+		annotation SummarizationSetBy = Automatic
+
+	column Team
+		dataType: string
+		lineageTag: a5d1ac06-4195-4c85-b243-ee498e7acc7d
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	column Picture
+		dataType: string
+		lineageTag: 5c3d9dc2-2e06-4ade-a8e2-308e4e1ea544
+		summarizeBy: none
+		sourceColumn: Picture
+
+		annotation SummarizationSetBy = Automatic
+
+	column SPID
+		dataType: string
+		lineageTag: 8bf2afe3-e0f3-4f4c-b994-df58f8f13f1e
+		summarizeBy: none
+		sourceColumn: SPID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dimension Data' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\srith\Downloads\sample-chocolate-shipments-data-all-Apr-2025.xlsx"), null, true),
+				    #"Dimension Data_Sheet" = Source{[Item="Dimension Data",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Dimension Data_Sheet", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Product", type text}, {"Category", type text}, {"Cost_per_box", type number}, {"PID", type text}, {"Column5", type any}, {"Column6", type any}, {"Geo", type text}, {"Region", type text}, {"GID", type text}, {"Column10", type any}, {"Column11", type any}, {"Sales_person", type text}, {"Team", type text}, {"Picture", type text}, {"SPID", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

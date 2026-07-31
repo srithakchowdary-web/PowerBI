@@ -1,0 +1,48 @@
+table people
+	lineageTag: 52d020b1-1025-44b5-b67c-870345570a61
+
+	column Sales_person
+		dataType: string
+		lineageTag: 00731ad8-8781-44f9-bb35-4d9f41a7dcd6
+		summarizeBy: none
+		sourceColumn: Sales_person
+
+		annotation SummarizationSetBy = Automatic
+
+	column Team
+		dataType: string
+		lineageTag: 08586016-fcc7-4060-9193-d156026dd7de
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	column Picture
+		dataType: string
+		lineageTag: 3d4c4ade-c43a-4b60-9192-b8a0fa52cded
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: Picture
+
+		annotation SummarizationSetBy = Automatic
+
+	column SPID
+		dataType: string
+		lineageTag: f6f00653-e147-4e32-9834-e2983edc6a45
+		summarizeBy: none
+		sourceColumn: SPID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition people = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\srith\Downloads\sample-chocolate-shipments-data-all-Apr-2025.xlsx"), null, true),
+				    people_Table = Source{[Item="people",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(people_Table,{{"Sales_person", type text}, {"Team", type text}, {"Picture", type text}, {"SPID", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

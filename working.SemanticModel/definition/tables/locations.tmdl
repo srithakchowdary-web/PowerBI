@@ -1,0 +1,39 @@
+table locations
+	lineageTag: fd7c3890-d1b4-4e5c-a7ec-2e70a1cd32bc
+
+	column Geo
+		dataType: string
+		lineageTag: c3067adf-4c87-4a31-bf2e-0d9b98eba8a4
+		summarizeBy: none
+		sourceColumn: Geo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: a5cdb00b-ea83-4cb1-b0fb-c379461d895b
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column GID
+		dataType: string
+		lineageTag: 5b2f464e-76e9-4d71-9c63-298f38c03206
+		summarizeBy: none
+		sourceColumn: GID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition locations = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\srith\Downloads\sample-chocolate-shipments-data-all-Apr-2025.xlsx"), null, true),
+				    locations_Table = Source{[Item="locations",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(locations_Table,{{"Geo", type text}, {"Region", type text}, {"GID", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

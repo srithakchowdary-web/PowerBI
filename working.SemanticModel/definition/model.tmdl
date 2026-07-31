@@ -1,0 +1,23 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["locations","calendar","people","products","shipments","Dimension Data"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table locations
+ref table calendar
+ref table people
+ref table products
+ref table shipments
+ref table 'Dimension Data'
+
+ref cultureInfo en-US
+

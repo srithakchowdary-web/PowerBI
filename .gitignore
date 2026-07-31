@@ -1,0 +1,31 @@
+# ==========================================
+# Power BI - Local Cache & User Preferences
+# ==========================================
+# Exclude local workspace settings (e.g., visual panel state)
+.pbi/localSettings.json
+
+# Exclude local analysis services cache
+.pbi/cache.abf
+
+# Exclude user-specific layout options
+*.user.json
+
+# ==========================================
+# Temporary & Binary Files
+# ==========================================
+# Exclude auto-save and temporary files
+*.tmp
+~$*.pbix
+~$*.xltx
+
+# Exclude the old monolithic binary files if present
+*.pbix
+*.pbit
+
+# ==========================================
+# Operating System & IDE Files
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

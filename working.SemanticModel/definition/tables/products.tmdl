@@ -1,0 +1,49 @@
+table products
+	lineageTag: c2d5d785-fdec-4910-9180-c080984e8045
+
+	column Product
+		dataType: string
+		lineageTag: 1bf8a868-36c4-4a92-8e39-20891174dd88
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 616a8ac5-3f25-45c1-8978-20d3074de575
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cost_per_box
+		dataType: double
+		lineageTag: 7fc08a8d-5cd6-4f86-959f-868a4a392a82
+		summarizeBy: sum
+		sourceColumn: Cost_per_box
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PID
+		dataType: string
+		lineageTag: db304922-461b-4894-86c2-30257a623dfb
+		summarizeBy: none
+		sourceColumn: PID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition products = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\srith\Downloads\sample-chocolate-shipments-data-all-Apr-2025.xlsx"), null, true),
+				    products_Table = Source{[Item="products",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(products_Table,{{"Product", type text}, {"Category", type text}, {"Cost_per_box", type number}, {"PID", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

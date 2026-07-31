@@ -1,0 +1,34 @@
+relationship AutoDetected_920fd0a1-2e23-4cfc-bcee-921788177c11
+	fromColumn: shipments.GID
+	toColumn: locations.GID
+
+relationship AutoDetected_a748c085-f885-4487-a746-f6a901bba142
+	fromColumn: shipments.SPID
+	toColumn: people.SPID
+
+relationship AutoDetected_efa5bbe7-24dc-4881-971a-ec22eed3293b
+	fromColumn: shipments.PID
+	toColumn: products.PID
+
+relationship AutoDetected_0c14050b-e8e8-47b2-9c41-ae05ea124bd9
+	fromColumn: 'Dimension Data'.Geo
+	toColumn: locations.Geo
+
+relationship AutoDetected_8e1bf1bd-5087-47f4-b27b-a5927a01bf44
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Dimension Data'.Sales_person
+	toColumn: people.Sales_person
+
+relationship AutoDetected_8eb528e7-8aef-4249-bf1e-a275cb36d294
+	isActive: false
+	fromColumn: shipments.SPID
+	toColumn: 'Dimension Data'.SPID
+
+relationship AutoDetected_8576b3a0-cb1d-40e1-bfe4-2a8a1fbd52b5
+	fromColumn: 'Dimension Data'.Product
+	toColumn: products.Product
+
+relationship 302ce623-a1d3-8762-cc29-194cbfce0139
+	fromColumn: shipments.Shipdate
+	toColumn: calendar.cal_date
+

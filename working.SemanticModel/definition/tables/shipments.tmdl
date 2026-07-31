@@ -1,0 +1,192 @@
+table shipments
+	lineageTag: 06a2c754-53ac-49ab-9dec-ba1abe782cdf
+
+	measure total_amt = SUM(shipments[Amount])
+		lineageTag: 36c83bbf-691f-471d-b7fb-108af0f8cbf2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure total_cost = SUM(shipments[cost])
+		lineageTag: bb65b801-3479-4eba-a458-b73c22be04ef
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure total_profit = shipments[total_amt]-shipments[total_cost]
+		lineageTag: c80f7759-ae07-41ae-bd34-2ec78534c397
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure total_amt_last_year = CALCULATE([total_amt], SAMEPERIODLASTYEAR('calendar'[cal_date]))
+		lineageTag: da384600-bf59-4f2d-8fdc-b54f31c66eba
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure total_boxes = SUM(shipments[Boxes])
+		formatString: 0
+		lineageTag: 1ae23bb1-bf75-4229-8abe-c51dea90847f
+
+	measure total_boxes_prev = CALCULATE([total_boxes], SAMEPERIODLASTYEAR('calendar'[cal_date]))
+		formatString: 0
+		lineageTag: 5c80bd31-a753-49a9-b65b-c6e7432ca82c
+
+	measure shipment_count = COUNTROWS(shipments)
+		formatString: 0
+		lineageTag: 019744c7-698e-407a-b663-b9e7feb1fe1a
+
+	measure 'Profit %' =
+			
+			DIVIDE(
+			    [total_profit],
+			    [total_amt],
+			    0
+			)
+		lineageTag: 0fa5f9bc-bcb5-401e-9ed6-e96d35082bc7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ShipmentID
+		dataType: string
+		lineageTag: 138a9645-7812-4fda-a37f-feb8850fc5c7
+		summarizeBy: none
+		sourceColumn: ShipmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SPID
+		dataType: string
+		lineageTag: 63fc6a78-5a93-4abd-a44e-77da373c9ac7
+		summarizeBy: none
+		sourceColumn: SPID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PID
+		dataType: string
+		lineageTag: 189ad848-b20f-41cd-a382-a4909bba5f70
+		summarizeBy: none
+		sourceColumn: PID
+
+		annotation SummarizationSetBy = Automatic
+
+	column GID
+		dataType: string
+		lineageTag: 7ff693e4-08af-479b-bb84-6783c9d5890e
+		summarizeBy: none
+		sourceColumn: GID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Shipdate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: adbeed01-8176-4dad-886d-d8ae6dc7a816
+		summarizeBy: none
+		sourceColumn: Shipdate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Amount
+		dataType: double
+		lineageTag: c3e7e31e-edb8-4a92-9ec1-5a746675eb81
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Boxes
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c874cab-d375-4d29-b1b7-7a2eab3d429b
+		summarizeBy: sum
+		sourceColumn: Boxes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"shipments","TableItemName":"Boxes (bins)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column Order_Status
+		dataType: string
+		lineageTag: f047a8c3-0fdc-4955-bc9b-3b1cd9e8e6dd
+		summarizeBy: none
+		sourceColumn: Order_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_per_box = ```
+			RELATED(products[Cost_per_box]) 
+			```
+		lineageTag: a79af34d-c3eb-4a0d-893d-ba31de7f49b2
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cost = shipments[cost_per_box]*shipments[Boxes]
+		lineageTag: d1ade47a-51e9-481c-8af8-f4b9beb6aea6
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Boxes (bins)' =
+			IF(
+				ISBLANK('shipments'[Boxes]),
+				BLANK(),
+				INT('shipments'[Boxes] / 30) * 30
+			)
+		formatString: 0
+		lineageTag: ce235340-3486-408e-a22b-6f4218ee2aa6
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "shipments"
+				          }
+				        },
+				        "Property": "Boxes"
+				      }
+				    }
+				  ],
+				  "binningMetadata": {
+				    "binSize": {
+				      "value": 30.0,
+				      "unit": 0
+				    }
+				  }
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"s","Entity":"shipments"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"s"}},"Property":"Boxes"}}],"BinItem":{"Expression":{"Floor":{"Expression":{"Column":{"Expression":{"SourceRef":{"Source":"s"}},"Property":"Boxes"}},"Size":30.0}}}}
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Shipdate Hierarchy'
+		lineageTag: b7f946ca-8124-4f19-864b-3cc36e1191d8
+
+		level Shipdate
+			lineageTag: 82e94556-7deb-454d-a7b4-3fc2e99057dd
+			column: Shipdate
+
+	partition shipments = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\srith\Downloads\sample-chocolate-shipments-data-all-Apr-2025.xlsx"), null, true),
+				    shipments_Table = Source{[Item="shipments",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(shipments_Table,{{"ShipmentID", type text}, {"SPID", type text}, {"PID", type text}, {"GID", type text}, {"Shipdate", type date}, {"Amount", type number}, {"Boxes", Int64.Type}, {"Order_Status", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
